@@ -1043,7 +1043,7 @@ void ThermalHelperImpl::initializeTrip(const std::unordered_map<std::string, std
 
         bool trip_update = false;
         std::string_view sensor_name = sensor_info.first;
-        std::string_view tz_path = path_map.at(sensor_name.data());
+        std::string_view tz_path = path_map.at(sensor_info.second.zone_name.data());
         std::string tz_policy;
         std::string path =
                 ::android::base::StringPrintf("%s/%s", (tz_path.data()), kSensorPolicyFile.data());
