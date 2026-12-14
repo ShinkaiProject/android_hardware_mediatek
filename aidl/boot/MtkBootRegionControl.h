@@ -22,7 +22,8 @@ class MtkBootRegionControl final {
     bool SetActiveBootSlot(int32_t in_slot);
 
   private:
-    int (*mSetBootPartCb)(int32_t in_slot);
+    bool DetectBootDevice(int max_attempts);
+    int (*mSetBootPartCb)(int32_t in_slot) = nullptr;
 };
 
 }  // namespace aidl::android::hardware::boot
