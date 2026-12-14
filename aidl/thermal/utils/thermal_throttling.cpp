@@ -901,8 +901,8 @@ bool ThermalThrottling::updateCdevMaxRequestAndNotifyIfChange(std::string_view c
 bool ThermalThrottling::getCdevMaxRequest(std::string_view cdev_name, int *max_state) {
     std::shared_lock<std::shared_mutex> _lock(cdev_all_request_map_mutex_);
     if (!cdev_all_request_map_.count(cdev_name.data())) {
-        LOG(ERROR) << "Cooling device [" << cdev_name.data()
-                   << "] not present in cooling device request map";
+        LOG(VERBOSE) << "Cooling device [" << cdev_name.data()
+                     << "] not present in cooling device request map";
         return false;
     }
     *max_state = *cdev_all_request_map_.at(cdev_name.data()).begin();
